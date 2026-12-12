@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Колесо Маминых</title>
-<meta name="claude:search" content="Игра «Колесо фортуны» для покупателей магазина полуфабрикатов: человек крутит колесо один раз и получает январский подарок к заказу с личным кодом. Тёмно-синий фон с гирляндой, логотип сверху, яркое колесо из четырнадцати секторов со скидками и подарками, карточка с выигрышем и условиями. Похоже на колесо удачи или рулетку призов.">
+<meta name="claude:search" content="Игра «Колесо фортуны» для покупателей магазина полуфабрикатов: человек крутит колесо сколько угодно раз и получает январский подарок к заказу с личным кодом. Тёмно-синий фон с гирляндой, логотип сверху, яркое колесо из четырнадцати секторов со скидками и подарками, карточка с выигрышем и условиями. Похоже на колесо удачи или рулетку призов.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
     <div class="hub"><img src="girl.png" alt="Мамины полуфабрикаты"></div>
   </div>
   <button id="spin">Забрать подарок</button>
-  <p class="hint" id="hint">Крутите колесо каждый день — новый подарок ежедневно</p>
+  <p class="hint" id="hint">Крутите сколько угодно раз и выбирайте подарок</p>
 </section>
 
 <style>
@@ -130,12 +130,12 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
 .rules li{margin:4px 0}
 </style>
 <section class="rules">
-  <p class="cta">Подарок действует только сегодня. Завтра — новая попытка!</p>
+  <p class="cta">Один подарок — на один заказ. Не понравился подарок? Крутите ещё!</p>
   <h3>Условия</h3>
   <ul>
-    <li>Одна попытка в день. Новая попытка — каждый день с 00:00.</li>
-    <li>Подарок действует только в день выигрыша.</li>
-    <li>Акции не суммируются с другими скидками.</li>
+    <li>Крутить колесо можно сколько угодно раз.</li>
+    <li>Один выигрыш действует на один заказ. При заказе выберите один подарок.</li>
+    <li>Подарки не суммируются между собой и с другими скидками.</li>
     <li>Код проверяет оператор при оформлении заказа.</li>
     <li>Доставка по Ташкенту за 3 часа, курьер поднимет заказ до квартиры.</li>
   </ul>
@@ -164,23 +164,21 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
   const K = {s:['1 кг','за 1000 сум'], t:'1 кг за 1 000 сум', c:'При заказе от 500 000 сум — 1 кг любой продукции за 1 000 сум.'};
   const H = {s:['1+1=3','на горячее'], t:'1 + 1 = 3 на горячее', c:'Берёте 3 одинаковые горячие позиции — платите за 2.'};
   const PRIZES = [
-    {s:['−10%','на заказ'], t:'−10% на заказ', c:'Скидка 10% на ваш заказ.', w:20, bg:O},
-    {s:['Бесплатная','доставка'], t:'Бесплатная доставка', c:'Доставим ваш заказ бесплатно, на любую сумму.', w:10, bg:W},
-    {...P, w:12, bg:Y},
-    {...H, w:10, bg:L},
-    {...K, w:10, bg:O},
-    {s:['2 кг','за 2000 сум'], t:'2 кг за 2 000 сум', c:'При заказе от 1 000 000 сум — 2 кг любой продукции за 2 000 сум.', w:4, bg:W},
-    {s:['10+2',''], t:'10 + 2', c:'Покупаете 10 кг — ещё 2 кг в подарок.', w:8, bg:L},
-    {...P, w:10, bg:O},
-    {s:['Ещё','раз!'], t:'Крутите ещё раз!', c:'Колесо даёт вам вторую попытку.', w:6, again:true, bg:Y},
-    {s:['−10%','весь заказ'], t:'−10% на весь заказ', c:'Скидка 10% на весь заказ.', w:10, bg:W},
-    {...H, w:8, bg:L},
-    {s:['6+1',''], t:'6 + 1', c:'Покупаете 6 кг — 7-й килограмм в подарок.', w:15, bg:O},
-    {...P, w:10, bg:Y},
-    {...K, w:6, bg:L}
+    {s:['−10%','на заказ'], t:'−10% на заказ', c:'Скидка 10% на ваш заказ.', w:5, bg:O},
+    {s:['Бесплатная','доставка'], t:'Бесплатная доставка', c:'Доставим ваш заказ бесплатно, на любую сумму.', w:5, bg:W},
+    {...P, w:3, bg:Y},
+    {...H, w:12, bg:L},
+    {...K, w:13, bg:O},
+    {s:['2 кг','за 2000 сум'], t:'2 кг за 2 000 сум', c:'При заказе от 1 000 000 сум — 2 кг любой продукции за 2 000 сум.', w:2, bg:W},
+    {s:['10+2',''], t:'10 + 2', c:'Покупаете 10 кг — ещё 2 кг в подарок.', w:3, bg:L},
+    {...P, w:3, bg:O},
+    {s:['Ещё','раз!'], t:'Крутите ещё раз!', c:'Колесо даёт вам вторую попытку.', w:3, again:true, bg:Y},
+    {s:['−10%','весь заказ'], t:'−10% на весь заказ', c:'Скидка 10% на весь заказ.', w:4, bg:W},
+    {...H, w:12, bg:L},
+    {s:['6+1',''], t:'6 + 1', c:'Покупаете 6 кг — 7-й килограмм в подарок.', w:24, bg:O},
+    {...P, w:3, bg:Y},
+    {...K, w:13, bg:L}
   ];
-  const KEY = 'maminy-koleso-v4';
-  const test = location.hash === '#test';
   const n = PRIZES.length, A = 360 / n, R = 190;
   const svg = document.getElementById('wheel');
   const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
@@ -221,30 +219,11 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
     document.getElementById('rCond').textContent = p.c;
     document.getElementById('rCode').textContent = res.code;
     const d = new Date(res.at);
-    document.getElementById('rMeta').textContent = 'Выиграно ' + fmt(d) + ' · действует до конца этого дня';
+    document.getElementById('rMeta').textContent = 'Выиграно ' + fmt(d) + ' в ' + d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) + ' · действует на один заказ';
     pop();
     box.scrollIntoView({behavior:'smooth', block:'center'});
   };
 
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  const sameDay = t => new Date(t).toDateString() === new Date().toDateString();
-  const lockToday = () => {
-    btn.disabled = true; btn.textContent = 'Сегодня вы уже крутили';
-    const tick = () => {
-      const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
-      if (now >= next || !sameDay(saved.at)) { location.reload(); return; }
-      const m = Math.ceil((next - now) / 60000), h = Math.floor(m / 60);
-      hint.textContent = 'Следующая попытка через ' + (h ? h + ' ч ' : '') + (m % 60) + ' мин';
-    };
-    tick(); setInterval(tick, 30000);
-  };
-  if (saved && PRIZES[saved.i] && !test && sameDay(saved.at)) {
-    lockToday();
-    rot = -(saved.i * A + A / 2); svg.style.transition = 'none'; svg.style.transform = `rotate(${rot}deg)`;
-    show(saved);
-  }
-  if (test) hint.textContent = 'Тестовый режим: можно крутить сколько угодно';
 
   btn.addEventListener('click', () => {
     if (busy) return;
@@ -266,11 +245,9 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
         return;
       }
       const res = {i, code: makeCode(), at: Date.now()};
-      if (!test) { try { localStorage.setItem(KEY, JSON.stringify(res)); } catch (e) {} }
       show(res);
       busy = false;
-      if (test) { btn.disabled = false; btn.textContent = 'Крутить ещё'; }
-      else { saved = res; lockToday(); }
+      btn.disabled = false; btn.textContent = 'Крутить ещё раз';
     }, 5300);
   });
 
