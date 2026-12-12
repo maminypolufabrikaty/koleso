@@ -94,7 +94,7 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
     <div class="hub"><img src="girl.png" alt="Мамины полуфабрикаты"></div>
   </div>
   <button id="spin">Забрать подарок</button>
-  <p class="hint" id="hint">Одна попытка на человека</p>
+  <p class="hint" id="hint">Крутите колесо каждый день — новый подарок ежедневно</p>
 </section>
 
 <style>
@@ -130,11 +130,11 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
 .rules li{margin:4px 0}
 </style>
 <section class="rules">
-  <p class="cta">Подарок действует 7 дней — успейте заказать, пока январь не закончился</p>
+  <p class="cta">Подарок действует только сегодня. Завтра — новая попытка!</p>
   <h3>Условия</h3>
   <ul>
-    <li>Одна попытка на одного покупателя.</li>
-    <li>Акция действует 7 дней с момента розыгрыша.</li>
+    <li>Одна попытка в день. Новая попытка — каждый день с 00:00.</li>
+    <li>Подарок действует только в день выигрыша.</li>
     <li>Акции не суммируются с другими скидками.</li>
     <li>Код проверяет оператор при оформлении заказа.</li>
     <li>Доставка по Ташкенту за 3 часа, курьер поднимет заказ до квартиры.</li>
@@ -220,17 +220,27 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
     document.getElementById('rTitle').textContent = p.t;
     document.getElementById('rCond').textContent = p.c;
     document.getElementById('rCode').textContent = res.code;
-    const d = new Date(res.at), end = new Date(res.at); end.setDate(end.getDate() + 7);
-    document.getElementById('rMeta').textContent = 'Выиграно ' + fmt(d) + ' · действует до ' + fmt(end);
+    const d = new Date(res.at);
+    document.getElementById('rMeta').textContent = 'Выиграно ' + fmt(d) + ' · действует до конца этого дня';
     pop();
     box.scrollIntoView({behavior:'smooth', block:'center'});
   };
 
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (saved && PRIZES[saved.i] && !test) {
-    btn.disabled = true; btn.textContent = 'Вы уже крутили';
-    hint.textContent = 'Ваша акция сохранена ниже';
+  const sameDay = t => new Date(t).toDateString() === new Date().toDateString();
+  const lockToday = () => {
+    btn.disabled = true; btn.textContent = 'Сегодня вы уже крутили';
+    const tick = () => {
+      const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0);
+      if (now >= next || !sameDay(saved.at)) { location.reload(); return; }
+      const m = Math.ceil((next - now) / 60000), h = Math.floor(m / 60);
+      hint.textContent = 'Следующая попытка через ' + (h ? h + ' ч ' : '') + (m % 60) + ' мин';
+    };
+    tick(); setInterval(tick, 30000);
+  };
+  if (saved && PRIZES[saved.i] && !test && sameDay(saved.at)) {
+    lockToday();
     rot = -(saved.i * A + A / 2); svg.style.transition = 'none'; svg.style.transform = `rotate(${rot}deg)`;
     show(saved);
   }
@@ -260,7 +270,7 @@ body[data-v="1"] .v1,body[data-v="2"] .v2,body[data-v="3"] .v3{display:block}
       show(res);
       busy = false;
       if (test) { btn.disabled = false; btn.textContent = 'Крутить ещё'; }
-      else { btn.textContent = 'Вы уже крутили'; hint.textContent = 'Ваша акция сохранена ниже'; }
+      else { saved = res; lockToday(); }
     }, 5300);
   });
 
